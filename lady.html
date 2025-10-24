@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pour Toi</title>
+  <style>
+    /* Tamamen tek dosyada CSS */
+    :root{
+      --glass-bg: rgba(255,255,255,0.12);
+      --accent: #ffd54f;
+      --text: #fff;
+      --muted: rgba(255,255,255,0.85);
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+    }
+    body{
+      /* Arka plan: doğa fotoğrafı (Unsplash örneği). İstersen burayı istediğin url ile değiştir. */
+      background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1950&q=80');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .card{
+      width:100%;
+      max-width:920px;
+      background: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      padding:38px;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      align-items:center;
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    .left{
+      padding: 10px 6px;
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size:38px;
+      letter-spacing:1px;
+      color:var(--accent);
+      text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+
+    p.lead{
+      margin:0 0 18px 0;
+      font-size:20px;
+      line-height:1.45;
+      color:var(--muted);
+    }
+
+    .praise{
+      font-size:18px;
+      line-height:1.6;
+      padding:18px;
+      border-radius:12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35) inset;
+    }
+
+    .right{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+      padding:8px;
+    }
+
+    .portrait{
+      width:100%;
+      max-width:280px;
+      height:280px;
+      border-radius:14px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.05);
+      position:relative;
+    }
+
+    .portrait img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scale(1.02);
+      transition: transform .9s ease;
+    }
+    .portrait:hover img{ transform:scale(1.06) rotate(-0.6deg); }
+
+    .badge{
+      position:absolute;
+      left:12px;
+      top:12px;
+      background: linear-gradient(90deg, rgba(255,213,79,0.95), rgba(255,171,64,0.95));
+      color:#2b2b2b;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      font-size:14px;
+    }
+
+    .music-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.06);
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      backdrop-filter: blur(4px);
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      color:var(--text);
+      user-select:none;
+    }
+    .music-btn:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+
+    .music-btn .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow: 0 4px 12px rgba(255,213,79,0.28);
+      transform-origin:center;
+      transition: transform .18s linear;
+    }
+    .music-playing .dot{ animation: pulse 1s infinite linear; transform:scale(1.06); }
+    @keyframes pulse {
+      0%{ transform: scale(1); opacity:1; }
+      50%{ transform: scale(1.5); opacity:0.6; }
+      100%{ transform: scale(1); opacity:1; }
+    }
+
+    .credits{
+      margin-top:6px;
+      font-size:12px;
+      color:rgba(255,255,255,0.65);
+    }
+
+    /* Mobil duyarlılık */
+    @media(max-width:820px){
+      .card{ grid-template-columns: 1fr; padding:22px; }
+      .right{ flex-direction:row; justify-content:space-between; }
+      .portrait{ height:160px; max-width:160px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="left">
+      <h1 id="title">Pour Toi, ma lumière</h1>
+      <p class="lead">Chaque matin est plus doux depuis que tu existes. Voici une page toute simple dédiée à ta beauté et à ton sourire.</p>
+
+      <div class="praise" aria-live="polite">
+        <p><strong>Ma belle</strong>, tes cheveux blonds brillent comme un rayon de soleil qui réchauffe mon cœur. Ta présence est une mélodie douce — élégante, vive et apaisante à la fois.</p>
+        <p>Tu es radieuse, pleine de grâce et d'intelligence. Quand tu ris, le monde semble s'arrêter pour écouter. Je t'admire pour ta douceur, ta force et la lumière que tu partages.</p>
+        <p style="margin-top:12px; font-style:italic;">Je t'envoie ces mots avec toute ma tendresse.</p>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="portrait" aria-hidden="false">
+        <div class="badge">Pour toi</div>
+        <!-- Portre/resim: sarı saçlı güzel bir kadını çağrıştıran fotoğraf veya herhangi bir uygun görsel ile değiştirilebilir -->
+        <img alt="Nature & portrait placeholder" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60">
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <button id="playBtn" class="music-btn" aria-pressed="false" aria-label="Lire la musique romantique">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="btnText">Musique — Jazz calme</span>
+        </button>
+        <div class="credits">Musique douce instrumentale (remplaçable) · Contrôle : appuyez pour jouer / arrêter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ses: İstediğin mp3'ü buraya koy. Aşağıdaki örnek bir demo mp3 adresidir; istersen kendi dosyanla değiştir. -->
+  <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" preload="none" loop></audio>
+
+  <script>
+    // Basit çal/durdur butonu (JS bu tek HTML dosyasında kabul edilir)
+    (function(){
+      const btn = document.getElementById('playBtn');
+      const audio = document.getElementById('music');
+      const btnText = document.getElementById('btnText');
+      const dot = btn.querySelector('.dot');
+
+      function updateUI(){
+        const playing = !audio.paused && !audio.ended;
+        btn.setAttribute('aria-pressed', String(playing));
+        if(playing){
+          btn.classList.add('music-playing');
+          btnText.textContent = 'Stopper la musique';
+        } else {
+          btn.classList.remove('music-playing');
+          btnText.textContent = 'Musique — Jazz calme';
+        }
+      }
+
+      btn.addEventListener('click', function(){
+        if(audio.paused){
+          // bazı tarayıcılarda autoplay engeli var; butona basınca çalması gerekir
+          audio.play().catch(function(e){
+            console.warn('Lecture impossible :', e);
+          });
+        } else {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+        updateUI();
+      });
+
+      // Ses bittiğinde UI güncelle
+      audio.addEventListener('ended', updateUI);
+      audio.addEventListener('play', updateUI);
+      audio.addEventListener('pause', updateUI);
+    })();
+  </script>
+</body>
+</html>
